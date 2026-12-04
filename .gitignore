@@ -2,13 +2,27 @@
 config/database.php
 .env
 
-# Database backups
+# Private database backups
 *.sql
 *.sql.zip
 
-# Logs
-*.log
-
 # Temporary files
+*.log
 *.tmp
+
+# Windows files
+Thumbs.db
 .DS_Store
+
+# Generated QR code images
+/qrcodes/*.png
+/qrcodes/books/*.png
+
+# QR code library cache
+/phpqrcode/cache/*
+
+# Keep required folders
+!/phpqrcode/cache/.gitkeep
+
+# Testing files
+/test_dashboard.php
