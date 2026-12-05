@@ -1,7 +1,10 @@
 <?php
-require_once "config/database.php";
+session_start();
 
-echo "<h1>CSU Library Entry and Book Usage Monitoring System</h1>";
-echo "<p>System is running successfully.</p>";
-echo "<p>Database connected successfully.</p>";
-?>
+if (isset($_SESSION["user_id"])) {
+    header("Location: dashboard.php");
+    exit();
+}
+
+header("Location: login.php");
+exit();
