@@ -77,9 +77,15 @@ if ($result) {
    ========================================================= */
 
 $database_status = "Connected";
+$database_name = "csu_library_monitoring";
 
 if (!$conn || $conn->connect_error) {
     $database_status = "Disconnected";
+} else {
+    $db_res = $conn->query("SELECT DATABASE() AS db_name");
+    if ($db_res && ($db_row = $db_res->fetch_assoc()) && !empty($db_row["db_name"])) {
+        $database_name = $db_row["db_name"];
+    }
 }
 
 ?>
@@ -162,7 +168,7 @@ if (!$conn || $conn->connect_error) {
                     </label>
 
                     <h5>
-                        csu_library_monitoring
+                        <?php echo htmlspecialchars($database_name); ?>
                     </h5>
 
                 </div>

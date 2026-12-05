@@ -1,4 +1,5 @@
 
+<?php require_once __DIR__ . "/base_url.php"; ?>
 <div class="sidebar">
 
     <!-- SIDEBAR BRAND -->
@@ -10,56 +11,56 @@
     <hr>
 
     <!-- DASHBOARD -->
-    <a href="/csu-library-monitoring/dashboard.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/dashboard.php">
         🏠 Dashboard
     </a>
 
     <!-- STUDENTS -->
-    <a href="/csu-library-monitoring/students/index.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/students/index.php">
         👨‍🎓 Students
     </a>
 
     <!-- BOOKS -->
-    <a href="/csu-library-monitoring/books/index.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/books/index.php">
         📚 Books
     </a>
 
     <!-- QR SCANNER -->
-    <a href="/csu-library-monitoring/scanner/entry.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/scanner/entry.php">
         📷 QR Scanner
     </a>
 
     <!-- TRANSACTIONS -->
-    <a href="/csu-library-monitoring/transactions/index.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/transactions/index.php">
         📋 Transactions
     </a>
 
     <!-- REPORTS -->
-    <a href="/csu-library-monitoring/reports/index.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/reports/index.php">
         📊 Reports
     </a>
 
     <!-- USERS -->
-    <a href="/csu-library-monitoring/users/index.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/users/index.php">
         👤 Users
     </a>
 
     <hr>
 
     <!-- SETTINGS -->
-    <a href="/csu-library-monitoring/settings/index.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/settings/index.php">
         ⚙️ Settings
     </a>
 
     <!-- DATABASE BACKUP -->
-    <a href="/csu-library-monitoring/settings/backup.php">
+    <a href="<?php echo htmlspecialchars($base_url); ?>/settings/backup.php">
         💾 Database Backup
     </a>
 
     <hr>
 
     <!-- LOGOUT -->
-    <a href="/csu-library-monitoring/logout.php"
+    <a href="<?php echo htmlspecialchars($base_url); ?>/logout.php"
        class="logout-link">
         🚪 Logout
     </a>

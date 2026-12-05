@@ -261,7 +261,7 @@ body {
 }
 
 .sidebar a:hover,
-.sidebar a[href="/csu-library-monitoring/dashboard.php"] {
+.sidebar a[href$="/dashboard.php"] {
     background: #26734d;
     color: white;
 }

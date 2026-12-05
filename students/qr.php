@@ -32,8 +32,14 @@ $student = $result->fetch_assoc();
 
 require_once "../phpqrcode/qrlib.php";
 
+$qr_folder = "../qrcodes/";
+
+if (!is_dir($qr_folder)) {
+    mkdir($qr_folder, 0777, true);
+}
+
 // Create the QR code filename
-$filename = "../qrcodes/student_" . $student["student_id"] . ".png";
+$filename = $qr_folder . "student_" . $student["student_id"] . ".png";
 
 // Generate the QR code if it does not exist
 if (!file_exists($filename)) {

@@ -12,15 +12,17 @@ if (!isset($_SESSION["user_id"])) {
 
 /*
 |--------------------------------------------------------------------------
-| Database Configuration
+| Database Name
 |--------------------------------------------------------------------------
 */
 
 $database_name = "csu_library_monitoring";
 
-$host = "localhost";
-$username = "root";
-$password = "";
+$db_res = $conn->query("SELECT DATABASE() AS db_name");
+
+if ($db_res && ($db_row = $db_res->fetch_assoc()) && !empty($db_row["db_name"])) {
+    $database_name = $db_row["db_name"];
+}
 
 
 /*
