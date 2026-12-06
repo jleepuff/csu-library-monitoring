@@ -1,4 +1,3 @@
-
 <?php
 // Start session before loading database or other files
 if (session_status() === PHP_SESSION_NONE) {
