@@ -1,11 +1,14 @@
-
 <?php
-require_once "../config/database.php";
 
+// Start session before loading other files
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Load database connection
+require_once "../config/database.php";
+
+// Check login
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../login.php");
     exit();
@@ -24,6 +27,10 @@ $stmt = $conn->prepare("
     FROM books
     WHERE book_id = ?
 ");
+
+if (!$stmt) {
+    die("Database error: " . htmlspecialchars($conn->error));
+}
 
 $stmt->bind_param("i", $book_id);
 $stmt->execute();
@@ -52,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } else {
 
-        // Increase total quantity and available quantity.
+        // Increase total and available quantities.
         // Existing borrowed copies remain unchanged.
         $update = $conn->prepare("
             UPDATE books
@@ -63,26 +70,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             WHERE book_id = ?
         ");
 
-        $update->bind_param(
-            "iii",
-            $additional_copies,
-            $additional_copies,
-            $book_id
-        );
+        if (!$update) {
 
-        if ($update->execute() && $update->affected_rows > 0) {
-
-            $update->close();
-
-            header("Location: index.php?copies_added=1");
-            exit();
+            $error = "Database error: " . $conn->error;
 
         } else {
 
-            $error = "Unable to add book copies. Please try again.";
-        }
+            $update->bind_param(
+                "iii",
+                $additional_copies,
+                $additional_copies,
+                $book_id
+            );
 
-        $update->close();
+            if ($update->execute()) {
+
+                $update->close();
+
+                header("Location: index.php?copies_added=1");
+                exit();
+
+            } else {
+
+                $error = "Unable to add book copies. Please try again.";
+                $update->close();
+            }
+        }
     }
 }
 
