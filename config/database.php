@@ -6,6 +6,9 @@
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
+// Set PHP timezone to Philippine Time
+date_default_timezone_set("Asia/Manila");
+
 $host = getenv("DB_HOST") ?: "localhost";
 $default_port = stripos($host, "tidbcloud.com") !== false ? 4000 : 3306;
 $port = (int) (getenv("DB_PORT") ?: $default_port);
@@ -37,3 +40,6 @@ if (!@$conn->real_connect($host, $user, $pass, $dbname, $port, null, $flags)) {
 }
 
 $conn->set_charset("utf8mb4");
+
+// Set database session timezone to Philippine Time (UTC+8)
+$conn->query("SET time_zone = '+08:00'");
