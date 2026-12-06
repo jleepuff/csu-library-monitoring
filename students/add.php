@@ -1,8 +1,18 @@
-
 <?php
+
+// Start session before loading other files or producing output
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Load database connection
 require_once "../config/database.php";
 
-session_start();
+if (!isset($_SESSION["user_id"])) {
+    header("Location: ../login.php");
+    exit();
+}
+
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../login.php");
