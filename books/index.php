@@ -32,7 +32,6 @@ $books = $conn->query("
 
         <div>
             <h2>Book Management</h2>
-
             <p class="text-muted">
                 Manage library books and their availability.
             </p>
@@ -59,6 +58,12 @@ $books = $conn->query("
     <?php if (isset($_GET["copies_added"])): ?>
         <div class="alert alert-success">
             Additional book copies added successfully!
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET["copies_deducted"])): ?>
+        <div class="alert alert-success">
+            Book copies deducted successfully!
         </div>
     <?php endif; ?>
 
@@ -93,7 +98,7 @@ $books = $conn->query("
                                 <tr>
 
                                     <td>
-                                        <?php echo $book["book_id"]; ?>
+                                        <?php echo (int)$book["book_id"]; ?>
                                     </td>
 
                                     <td>
@@ -147,6 +152,13 @@ $books = $conn->query("
                                             class="btn btn-sm btn-primary mb-1"
                                         >
                                             + Add Copies
+                                        </a>
+
+                                        <a
+                                            href="deduct_copies.php?id=<?php echo (int)$book["book_id"]; ?>"
+                                            class="btn btn-sm btn-warning mb-1"
+                                        >
+                                            − Deduct Copies
                                         </a>
 
                                         <a
